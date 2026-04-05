@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    .container{
+        display:flex;
+        min-height:100vh;
+        background-color: lightblue;
+    }
+    .sidebar{
+        height:100vh;
+        position:sticky;
+        margin:0;
+        top:0;
+        background-color: darkcyan;
+        color:white;
+        width:250px;
+        margin:0%;
+
+    }
+    .sidebar h2{
+        text-align:center;
+        padding:10px;
+        font-family: Inter;
+
+
+    }
+    .sidebar ul{
+        list-style: none;
+        padding: 0;
+        margin:4px 10px;
+
+    }
+    .sidebar li a{
+        display:block;
+        padding:10px;
+        color:rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        font-family: Inter;
+        font-size: large;
+    }
+    .sidebar li:hover{
+        background-color: rgb(22, 172, 172);
+    }
+    .topboard{
+        display:flex;
+        font-family: Inter;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+    .main{
+        flex:1;
+        padding:14px 16px;
+        background-color: lightblue;
+        
+    }
+    .cards{
+        display:grid;
+        grid-template-columns: repeat(6,1fr);
+        gap:15px;
+    }
+    .card{
+        font-family: Inter;
+        background: rgb(234, 231, 231);
+        padding:5px;
+        border-radius: 4px;
+        border-width: 4px;
+        box-shadow: 0px 2px 2px black;
+        
+    
+    }
+    .row{
+        display:grid;
+        gap:20px;
+        margin-top:20px;
+    
+    }
+    .row-2{
+        grid-template-columns: 3fr 1fr;
+    }
+    .row-3{
+        grid-template-columns: 2fr 2fr;
+    }
+    .bar{
+        border-radius: 20px;
+        background-color: white;
+        padding:20px;
+    }
+ 
+     
+       
+    
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="sidebar">
+        <h2>NEXFIN</h2>
+        <div class="links">
+            <ul>
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="#">Users</a></li>
+            <li><a href="#">Settings</a></li>
+            <li><a href="#">Reports</a></li>
+            </ul>
+
+        </div>
+    </div>
+    <div class="main">
+        <div class="topboard">
+        <p style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;font-size:xx-large;">Dashboard</p>
+        <span id="time"></span>
+        </div>
+        <div class="cards">
+            <div class="card"><b>Total Members</b><br><br>00.00</div>
+            <div class="card"><b>Total Savings Account</b><br><br>00.00</div>
+            <div class="card"><b>Total Loan Account</b><br><br>00.00</div>
+            <div class="card"><b>Total Shares Account</b><br><br>00.00</div>
+            <div class="card"><b>Total Shares Account</b><br><br>00.00</div>
+            <div class="card"><b>Total Shares Account</b><br><br>00.00</div>
+        </div><br><br>
+        
+            <div class="row row-2">
+
+            <div class="bar">
+            <canvas id="barChart" width="200px" height="100px"></canvas></div>
+
+            <div class="pie">
+            <canvas id="pieChart" width="100px" height="100px"></canvas></div>
+            </div>
+            <div class="row row-3">
+
+            <div class="bar">
+            <canvas id="histo" width="200px" height="100px"></canvas></div>
+
+            <div class="bar">
+            <canvas id="graph" width="200px" height="100px"></canvas></div>
+            </div>
+
+        
+    </div>
+</div>
+    <script>
+        setInterval(()=>{
+            document.getElementById('time').innerText = new Date().toLocaleString();
+            },1000);
+        new Chart(document.getElementById("barChart"),{
+            type:'bar',
+            data:{
+                labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+                datasets: [{ 
+                    label:'Revenue',
+                    
+                    data: [15,30,14,10,12,30,20,16,14,18,12,10],
+                    backgroundColor:[
+                        '#FF8C00','#9932CC','#483D8B','#2F4F4F','#8B008B','#BDB76B',
+                        '#3b82f6', '#60a5fa', '#93c5fd', '#2563eb','#F08080','#20B2AA'
+
+                    ],
+                    borderRadius:8,
+                    borderSkipped:false
+                 }]
+                },
+            options:{
+                scales:{
+                    x:{
+                        grid:{
+                            display:false
+                        }
+                    },
+                    y:{
+                        grid:{
+                            display:false
+                        },
+                        beginAtZero: true,
+                        min:0,
+                        max:40,
+                        ticks:{
+                            stepSize:2
+                        }
+                    }
+                }
+            }
+
+        });
+        new Chart(document.getElementById("pieChart"),{
+            type:'doughnut',
+            data:{
+                labels:['Male','Female','Others'],
+                datasets: [{
+                    data:[40,50,10],
+                    backgroundColor: [
+                        '#DC143C',
+                        '#483D8B',
+                        '#8B008B'
+
+                        
+                    ]
+                }]
+            }
+        }),
+        new Chart(document.getElementById("histo"),{
+            type:'bar',
+            data:{
+                labels:['Chhetri','Bahun','Tharu','Others'],
+                datasets:[{
+                     data:[300,800,500,700],
+                     backgroundColor:[
+                        '#2E8B57','#98FB98','#3CB371','#00FA9A'
+
+                     ]
+            }]
+            }
+        })
+        
+            var xValues = ["Italy", "France", "Spain", "USA", "Argentina"];
+            var yValues = [55, 49, 44, 24, 15];
+            var barColors = ["red", "green","blue","orange","brown"];
+
+            new Chart("graph", {
+            type: "bar",
+            data: {
+            labels: xValues,
+            datasets: [{
+            backgroundColor: barColors,
+            data: yValues
+            }]
+            },
+            options: {
+                title:{
+                    display:true,
+                    text:'World Wide Wine Production'
+                }
+            }
+        });
+        
+    </script>
+
+</body>
+</html>

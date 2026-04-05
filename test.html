@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXFIN Dashboard Clone</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body class="bg-gray-100 font-sans">
+
+<div class="flex h-screen">
+
+  <!-- Sidebar -->
+  <div class="w-64 bg-white shadow-lg p-4">
+    <h1 class="text-xl font-bold mb-6 text-blue-600">NEXFIN</h1>
+
+    <input type="text" placeholder="Search..." class="w-full p-2 mb-4 border rounded">
+
+    <ul class="space-y-2 text-gray-700">
+      <li class="font-semibold text-blue-600">Dashboard</li>
+      <li>Organization Profile</li>
+      <li>Branch Management</li>
+      <li>Users Management</li>
+      <li>Transactions</li>
+      <li>Loans</li>
+      <li>Approval</li>
+      <li>Reports</li>
+    </ul>
+  </div>
+
+  <!-- Main -->
+  <div class="flex-1 p-6 overflow-y-auto">
+
+    <!-- Top Bar -->
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-xl font-semibold">Dashboard</h2>
+      <div class="flex items-center gap-4">
+        <span id="time" class="text-gray-500"></span>
+        <div class="w-8 h-8 bg-gray-300 rounded-full"></div>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+      <div class="bg-white p-4 rounded-xl shadow">Total Members<br><b>00.00</b></div>
+      <div class="bg-white p-4 rounded-xl shadow">Saving Accounts<br><b>00.00</b></div>
+      <div class="bg-white p-4 rounded-xl shadow">Loan Accounts<br><b>00.00</b></div>
+      <div class="bg-white p-4 rounded-xl shadow">Shares<br><b>00.00</b></div>
+      <div class="bg-white p-4 rounded-xl shadow">Revenue<br><b>00.00</b></div>
+    </div>
+
+    <!-- Revenue + Growth -->
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mt-6">
+
+      <!-- Revenue Chart -->
+      <div class="bg-white p-5 rounded-xl shadow col-span-3">
+        <h3 class="mb-3 font-semibold">Total Revenue</h3>
+        <canvas id="barChart"></canvas>
+      </div>
+
+      <!-- Growth Circle -->
+      <div class="bg-white p-5 rounded-xl shadow flex flex-col items-center justify-center">
+        <h3 class="mb-3 font-semibold">Growth</h3>
+        <canvas id="growthChart"></canvas>
+        <p class="mt-2 text-lg font-bold">43%</p>
+      </div>
+
+    </div>
+
+    <!-- Bottom Charts -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+
+      <div class="bg-white p-5 rounded-xl shadow">
+        <h3 class="mb-3 font-semibold">Members</h3>
+        <canvas id="pieChart"></canvas>
+      </div>
+
+      <div class="bg-white p-5 rounded-xl shadow">
+        <h3 class="mb-3 font-semibold">Stock Analysis</h3>
+        <canvas id="stockChart"></canvas>
+      </div>
+
+      <div class="bg-white p-5 rounded-xl shadow">
+        <h3 class="mb-3 font-semibold">Caste Chart</h3>
+        <canvas id="casteChart"></canvas>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+// Time
+setInterval(()=>{
+  document.getElementById('time').innerText = new Date().toLocaleString();
+},1000);
+
+// Revenue Chart
+new Chart(document.getElementById('barChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    datasets: [{ data: [15,30,14,10,12,30,20,16,14,18,12,10] }]
+  }
+});
+
+// Growth Circle
+new Chart(document.getElementById('growthChart'), {
+  type: 'doughnut',
+  data: {
+    datasets: [{ data: [43,57] }]
+  },
+  options: { cutout: '70%' }
+});
+
+// Members Chart
+new Chart(document.getElementById('pieChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Male','Female','Others'],
+    datasets: [{ data: [44,56,5] }]
+  }
+});
+
+// Stock Chart
+new Chart(document.getElementById('stockChart'), {
+  type: 'bar',
+  data: {
+    labels: ['SEE','+2','PhD','Master','Bachelor'],
+    datasets: [{ data: [700,200,800,500,900] }]
+  }
+});
+
+// Caste Chart
+new Chart(document.getElementById('casteChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Chhetri','Bahun','Janajati','Tharu','Others'],
+    datasets: [
+      { label:'Profit', data:[700,200,800,500,900] },
+      { label:'Expense', data:[300,800,200,500,100] }
+    ]
+  }
+});
+
+</script>
+
+</body>
+</html>
